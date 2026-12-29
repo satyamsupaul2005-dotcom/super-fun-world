@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Fun World</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#7c4dff,#00c9ff,#ff80ab);
+    min-height: 100vh;
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 25px;
+    background: #5225a8;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 2px 3px #222;
+}
+
+.hero {
+    padding: 30px 15px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    color: #fff700;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.game {
+    background: white;
+    color: #333;
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 30px 20px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px #3335;
+}
+
+.game h2 {
+    color: #7928ca;
+}
+
+.number {
+    font-size: 65px;
+    margin: 15px;
+}
+
+input {
+    padding: 13px;
+    width: 75%;
+    border: 2px solid #8c52ff;
+    border-radius: 10px;
+    font-size: 18px;
+    text-align: center;
+}
+
+button {
+    background: #ff4d8d;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 12px 5px;
+}
+
+button:hover {
+    background: #d91e63;
+    transform: scale(1.05);
+}
+
+#message {
+    font-weight: bold;
+    font-size: 18px;
+    min-height: 28px;
+    color: #7928ca;
+}
+
+.score {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff9800;
+}
+
+footer {
+    padding: 20px;
+    margin-top: 30px;
+    background: #5225a8;
+}
+
+@media(max-width:500px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    🌈 SUPER FUN WORLD 🎮
+</header>
+
+<div class="hero">
+    <h1>Welcome Little Champions! ⭐</h1>
+    <p>Play, Think and Become a Super Star!</p>
+    <p>🚀 Ready for an Adventure?</p>
+</div>
+
+<div class="game">
+
+    <h2>🔢 Guess The Number</h2>
+
+    <div class="number">🎁</div>
+
+    <p>Guess a number between 1 and 10!</p>
+
+    <input type="number" id="guess"
+    min="1" max="10" placeholder="Enter Number">
+
+    <br>
+
+    <button onclick="checkGuess()">CHECK ⭐</button>
+
+    <button onclick="newGame()">NEW GAME 🔄</button>
+
+    <p id="message">Let's Start Playing!</p>
+
+    <div class="score">
+        ⭐ Points: <span id="score">0</span>
+    </div>
+
+    <div class="score">
+        🏆 Best Score: <span id="best">0</span>
+    </div>
+
+</div>
+
+<footer>
+    Made with ❤️ by Satyam Kumar
+    <p>Keep Playing, Keep Smiling! 🌟</p>
+</footer>
+
+<script>
+
+let answer = Math.floor(Math.random()*10)+1;
+let score = 0;
+let best = 0;
+let played = false;
+
+function checkGuess() {
+
+    let guess = Number(document.getElementById("guess").value);
+    let message = document.getElementById("message");
+
+    if (played) {
+        message.innerHTML = "Start a NEW GAME! 🔄";
+        return;
+    }
+
+    if (!guess || guess < 1 || guess > 10) {
+        message.innerHTML = "Enter a number from 1 to 10!";
+        return;
+    }
+
+    if (guess === answer) {
+
+        score += 10;
+        played = true;
+
+        message.innerHTML = "🎉 WOW! YOU ARE A CHAMPION!";
+
+        document.getElementById("score").innerText = score;
+
+        if (score > best) {
+            best = score;
+            document.getElementById("best").innerText = best;
+        }
+
+    } else {
+
+        message.innerHTML = guess < answer
+            ? "📈 Try a bigger number!"
+            : "📉 Try a smaller number!";
+
+    }
+
+}
+
+function newGame() {
+
+    answer = Math.floor(Math.random()*10)+1;
+    played = false;
+
+    document.getElementById("guess").value = "";
+    document.getElementById("message").innerHTML =
+    "New Challenge! You Can Do It! 🚀";
+
+}
+
+</script>
+
+</body>
+</html>
